@@ -1,6 +1,6 @@
 # Auto_file_organizer
 
-Script desarrollado en Python para organizar automáticamente los archivos del directorio **Descargas** según su extensión.
+Script desarrollado en Python para organizar automáticamente los archivos del directorio **Descargas** según su extensión y fecha de edición.
 
 Compatible con Windows 11 y desarrollado usando Python 3.13.
 
@@ -10,7 +10,7 @@ Compatible con Windows 11 y desarrollado usando Python 3.13.
 
 - Organización automática de archivos por tipo.
 - Clasificación mediante extensiones (.pdf, .jpg, .mp4, etc.).
-- Creación automática de carpetas si no existen.
+- Clasificación por última fecha de edición.
 - Compatible con Windows 11.
 - Código ligero y fácil de ampliar.
 
@@ -34,39 +34,13 @@ Auto_file_organizer/
 │
 ├── main.py
 ├── organizer.py
-├── README.md
-
--- v1
-Auto_file_organizer/
-│
-├── main.py
-├── organizer.py
-├── README.md
-├── requirements.txt
-└── folders/
-
---v2
-Auto_file_organizer/
-│
-├── src/
-│   ├── organizer.py
-│   ├── config.py
-│   └── utils.py
-│
-├── gui/
-│   └── app.py
-│
-├── tests/
-│
-├── README.md
-├── requirements.txt
-└── main.py
+└── README.md
 
 ---
 
 ## Funcionamiento
 
-El script analiza los archivos presentes en el directorio de Descargas y los mueve automáticamente a carpetas organizadas por categoría.
+El script analiza los archivos presentes en el directorio de Descargas y los mueve automáticamente a carpetas organizadas según fecha de última edición y categoría.
 
 Ejemplo:
 

@@ -3,6 +3,7 @@ import os
 
 # Define el directorio que se quiere organizar
 carpeta = "C:\\Users\\BICAMANO\\Downloads"
+carpeta = "C:\\Users\\noel_\\Downloads"
 
 # Lista los elementos del directorio 
 ficheros = os.listdir(carpeta)
