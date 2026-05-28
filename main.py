@@ -1,4 +1,4 @@
-# Importar modulo OS, SHUTIL para gestionar con los archivos
+# Importar modulo 
 import os
 import shutil
 import mimetypes
@@ -21,14 +21,14 @@ musica = r"C:\Users\BICAMANO\Downloads\prueba\musica"
 # Cambio de directorio para mover archivos
 os.chdir(directorio_organizar)
 
-# Definir var ficheros sobre la que iterar
+# Definir variable "ficheros" sobre la que iterar
 ficheros = os.listdir(directorio_organizar)
 
-# Abrir archivo log.txt para almacenar información de los movimientos de archivos y la hora
-file = open(r"C:\Users\BICAMANO\Documents\Auto_file_organizer\log.txt","a")
+# Abrir archivo log.txt para almacenar la fecha y hora en que se inicia el proceso
+file = open(r"C:\Users\BICAMANO\Documents\Auto_file_organizer\logs\log.txt","a")
 file.write(f"\n\n-----{datetime.datetime.now()}------\n")
 
-# Bucle que inspecciona los elementos del directorio según su última modificación
+
 for i in ficheros:
     # Try / Except dentro de for para que siga con el bucle aunque encuentre un error
     try:
@@ -40,62 +40,78 @@ for i in ficheros:
             dias = (time.time() - info.st_mtime) / 86400 
 
             # Filtro: >30 dias antiguedad se mueven. El resto no.
-            if dias > 30:
+            if dias > 1:
 
                 print(f"{i} es antiguo")
-                # mimetypes.guess_tupe obtiene una tupla con el tipo de archivo a signado a variable "tipo"
+
+                # mimetypes.guess_type obtiene una tupla con el tipo de archivo asignado a variable "tipo"
                 tipo,_ = mimetypes.guess_type(i)
 
                 # Filtro 2: Distingue el tipo de archivo y lo ubica en los directorios definidos
                 if tipo is None:
-                    print(f"{i} es otra cosa y se va a {documentos}") # Muestra que y a donde va
-                    file.write(f"{directorio_organizar}\\{i} va a {documentos}") # Escribe en log.txt
+                    print(f"{i} va en {documentos}") # Muestra que y a donde va
                     shutil.move(i,documentos) # Mueve el archivo a la carpeta destino
+                    file.write(f"\n{directorio_organizar}\\{i} va a {documentos}") # Escribe en log.txt
+                    
                 elif tipo.startswith("image"):
                     print(f"{i} va en {images}")
-                    file.writelines(f"{directorio_organizar}\\{i} va a {images}")
-                    shutil.move(i,images) 
+                    shutil.move(i,images)
+                    file.write(f"\n{directorio_organizar}\\{i} va a {images}")
+                     
                 elif tipo.startswith("video"):
                     print(f"{i} va en {videos}")
-                    file.writelines(f"{os.path(i)} va a {videos}")
-                    shutil.move(i,videos) 
+                    shutil.move(i,videos)
+                    file.write(f"\n{directorio_organizar}\\{i} va a {videos}")
+                     
                 elif tipo.startswith("application"):
-                    print(f"{i} va en {documentos}")  
-                    file.writelines(f"{directorio_organizar}\\{i} va a {documentos}")
+                    print(f"{i} va en {documentos}")
                     shutil.move(i,documentos) 
+                    file.write(f"\n{directorio_organizar}\\{i} va a {documentos}")
+                    
                 elif tipo.startswith("audio"):
                     print(f"{i} va en {musica}")
-                    file.writelines(f"{directorio_organizar}\\{i} va a {musica}")
-                    shutil.move(i,musica) 
+                    shutil.move(i,musica)
+                    file.write(f"\n{directorio_organizar}\\{i} va a {musica}")
+                     
                 else:
                     print(f"{i} no tiene destino")
             else:
-                print(f"{i} es nuevo.")
+                print(f"{i} es nuevo. No se mueve")
 
-    # Manejo de error "shutil.Error"
+    # Manejo de error "shutil.Error". Por si hay un archivo con el mismo nombre en destino
     except shutil.Error as e:
         print(f"Error: {e}")
 
         # Preguntar si se quiere reemplazar el archivo ya existente en el directorio destino
-            # En caso que no se quiera reemplazar:
-            # En caso que no quiera reemplazarlo no hace nada
+            # reemplazar = si -> borrar archivo en destino y mover el archivo de origen
+            # reemplazar = no -> no hace nada
         reemplazar = input("Quieres reemplazar el archivo ya existente?: (y/n)")
         if reemplazar == "y":
             if tipo is None:
                 os.remove(os.path.join(documentos,i)) # Elimina el archivo en carpeta de destino
-                shutil.move(i,documentos) # Mueve el archivo a la carpeta destino
+                shutil.move(i,documentos) # Mueve el archivo de origen a la carpeta destino
+                file.write(f"\n{directorio_organizar}\\{i} va a {documentos}")
+
             elif tipo.startswith("image"):
                 os.remove(os.path.join(images,i))
                 shutil.move(i,images) 
+                file.write(f"\n{directorio_organizar}\\{i} va a {images}")
+
             elif tipo.startswith("video"):
                 os.remove(os.path.join(videos,i))
-                shutil.move(i,videos) 
+                shutil.move(i,videos)
+                file.write(f"\n{directorio_organizar}\\{i} va a {videos}")
+
             elif tipo.startswith("application"):
                 os.remove(os.path.join(documentos,i))
-                shutil.move(i,documentos) 
+                shutil.move(i,documentos)
+                file.write(f"\n{directorio_organizar}\\{i} va a {documentos}")
+
             elif tipo.startswith("audio"):
                 os.remove(os.path.join(musica,i))
-                shutil.move(i,musica) 
+                shutil.move(i,musica)
+                file.write(f"\n{directorio_organizar}\\{i} va a {musica}")
+
         else:
             pass
 
