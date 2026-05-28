@@ -7,10 +7,8 @@ Compatible con Windows 11 y desarrollado usando Python 3.13.
 
 ## Características
 
-- Organización automática de archivos por tipo.
-- Clasificación mediante extensiones (.pdf, .jpg, .mp4, etc.).
-- Clasificación por última fecha de edición.
-- Compatible con Windows 11.
+- Organización automática de archivos.
+- Clasificación por tipo de archivo y última fecha de edición.
 - Código ligero y fácil de ampliar.
 
 ## Tecnologías utilizadas
@@ -27,10 +25,10 @@ Compatible con Windows 11 y desarrollado usando Python 3.13.
 ## Estructura del proyecto
 
 Auto_file_organizer/
-│
-├── main.py
-├── README.md
-└── src/
+
+── main.py
+── README.md
+── src/
     └── organizer.py
 
 ## Funcionamiento
@@ -47,10 +45,11 @@ En caso de conflicto:
 Ejemplo:
 
 Descargas/
-├── documento.pdf  → Documentos/
-├── foto.png       → Imágenes/
-├── video.mp4      → Videos/
-└── musica.mp3     → Música/
+
+── documento.pdf  → Documentos/
+── foto.png       → Imágenes/
+── video.mp4      → Videos/
+── musica.mp3     → Música/
 
 ## Uso
 
