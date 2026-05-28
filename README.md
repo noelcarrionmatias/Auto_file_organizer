@@ -26,10 +26,10 @@ Compatible con Windows 11 y desarrollado usando Python 3.13.
 
 Auto_file_organizer/
 
-── main.py
-── README.md
-── src/
-    └── organizer.py
+ - main.py
+ - README.md
+ - src/
+    - organizer.py
 
 ## Funcionamiento
 
@@ -46,10 +46,10 @@ Ejemplo:
 
 Descargas/
 
-── documento.pdf  → Documentos/
-── foto.png       → Imágenes/
-── video.mp4      → Videos/
-── musica.mp3     → Música/
+ - documento.pdf  → Documentos/
+ - foto.png       → Imágenes/
+ - video.mp4      → Videos/
+ - musica.mp3     → Música/
 
 ## Uso
 
