@@ -28,15 +28,16 @@ Auto_file_organizer/
 
  - main.py
  - README.md
+ - .gitignore
  - src/
     - organizer.py
 
 ## Funcionamiento
 
-El script analiza los archivos presentes en el directorio a escoger.
-Detecta automáticamente el formato del archivo o si es un directorio.
-Mueve el archivo/directorio a carpetas organizadas, a escoger, según fecha de última edición y categoría. 
-Genera registros en log.txt para consultar los cambios realizados y la fecha en que se han realizado.
+1. El script analiza los archivos presentes en el directorio a escoger.
+2. Detecta automáticamente el formato del archivo o si es un directorio.
+3. Mueve el archivo/directorio a carpetas organizadas, a escoger, según fecha de última edición y categoría. 
+4. Genera registros en log.txt para consultar los cambios realizados y la fecha en que se han realizado.
 
 En caso de conflicto:
   - En caso de que exista un archivo con el mismo nombre en el directorio de destino preguntará al usuario si se quiere reemplazar o no.
