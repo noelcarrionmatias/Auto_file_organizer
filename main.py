@@ -9,7 +9,7 @@ documentos = input(r"Introduce tu directorio de documentos: ")
 video = input(r"Introduce tu directorio de videos: ")
 musica = input(r"Introduce tu directorio de musica/audio: ")
 rutas = organizer.directorios(documentos, image, video, musica)
-log = input(r"Introduce la ubicación del log: (Distinto al resto de directorios introducidos)")
+log = input(r"Introduce la ubicación del log. Debe ser distinta al resto de directorios introducidos: )")
 
 # Comprobación de que existe el directorio_organizar en el PC. 
 organizer.directorio_correcto(directorio_organizar)
